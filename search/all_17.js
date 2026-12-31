@@ -1,0 +1,22 @@
+var searchData=
+[
+  ['warn_0',['warn',['../classPDFRenderer.html#a84171e40fd71264f872955efa18724c9',1,'PDFRenderer']]],
+  ['warning_1',['warning',['../classPDFLoggerClass.html#ab18edc79e98787aa675562e1b237fd07',1,'PDFLoggerClass']]],
+  ['warnings_2',['warnings',['../md_docs_2render_2documents.html#autotoc_md31',1,'Errors and Warnings'],['../classPDFRenderer.html#a8225a35a5468f8ce1b7f42772d23b32e',1,'PDFRenderer::warnings()'],['../classPDFObjectReader.html#a3c366a5b91f01ba9c861704ce6791a50',1,'PDFObjectReader::warnings'],['../structPDFRenderer_1_1CachedFont.html#a32dedcab265e817f0e6471ad69da3850',1,'PDFRenderer::CachedFont::warnings']]],
+  ['when_20creating_20documents_3',['Memory Usage when Creating Documents',['../md_docs_2create_2memory.html',1,'']]],
+  ['when_20rendering_4',['Memory Usage when Rendering',['../md_docs_2render_2memory.html',1,'']]],
+  ['why_20this_20library_5',['Why this library?',['../index.html#autotoc_md1',1,'']]],
+  ['width_6',['width',['../structPDFPageSize.html#ae43b4cdd1bac7680eabec6518b2f2fd5',1,'PDFPageSize::width'],['../classPDFTinyGPUTarget.html#a0d14f1f7f242cc41d85e8fb72d122cf2',1,'PDFTinyGPUTarget::width()'],['../classPDFTextExtractor.html#a2fc3c3db6f1887549d6a1525577ae94c',1,'PDFTextExtractor::width()'],['../classPDFCallbackTarget.html#aa8341cb1235831e395ce86038a99d1a0',1,'PDFCallbackTarget::width()'],['../classPDFRenderTarget.html#a9a4add1dbf0a585623845295cdac2fc4',1,'PDFRenderTarget::width()'],['../classPDFTrueTypeFont.html#aee34086335187521946e960437da3046',1,'PDFTrueTypeFont::width()'],['../classPDFJpegParser.html#abcf0759b3a7e5bfb250747e28868250a',1,'PDFJpegParser::width'],['../structPDFImage.html#a56084ec3fc9c3cc06b6a19ac5607e848',1,'PDFImage::width'],['../classPDFImageReader.html#a2068f123d7911067fa151e05a745c76e',1,'PDFImageReader::width'],['../structPDFStroke.html#ae1c646124af7ba672033fefbc61e7fb5',1,'PDFStroke::width'],['../classPDFRenderFont.html#a05ac0185b9b307d55861799b90a87d95',1,'PDFRenderFont::width()'],['../classPDFOutlineFont.html#a7049c61832438a936ceeadb09891ecca',1,'PDFOutlineFont::width()'],['../structPDFCharInfo.html#aa3c42becef72493034b78337b98a8a20',1,'PDFCharInfo::width'],['../structPDFRenderFont_1_1Range.html#ad262c918159dcecfb76ff4b600a12160',1,'PDFRenderFont::Range::width']]],
+  ['wintounicode_7',['winToUnicode',['../classPDFRenderFont.html#a52a507e80e2d4bcac335937b9dba6ee2',1,'PDFRenderFont']]],
+  ['with_20callbacks_8',['Output with Callbacks',['../md_docs_2render_2documents.html#autotoc_md25',1,'']]],
+  ['wordspace_9',['wordSpace',['../structPDFRenderer_1_1State.html#a44dfbffab0c7ddca016670ca91a0e49c',1,'PDFRenderer::State']]],
+  ['write_10',['write',['../classPDFTextExtractor.html#ac3d42a058689862350c645891add6243',1,'PDFTextExtractor::write()'],['../classPDFRunLengthEncoder.html#a4fcaf1110c12b9a47310e494664eba16',1,'PDFRunLengthEncoder::write()'],['../classPDFWriter.html#a82d4e9104b5a3850653897d9a082fed5',1,'PDFWriter::write(const uint8_t *data, size_t len) override'],['../classPDFWriter.html#ae0d4d1a73f96cb5e26852223ba7b192f',1,'PDFWriter::write(uint8_t c) override'],['../classPDFCreator.html#aa844ad484b479fb42b9615f815a9d985',1,'PDFCreator::write(const uint8_t *data, size_t len) override'],['../classPDFCreator.html#a4b0167a0976b3e54f758f7319f8b8cd8',1,'PDFCreator::write(uint8_t c) override']]],
+  ['writeimage_11',['writeImage',['../classPDFCreator.html#a92cf7c02d0ec37d539a772a2ee283004',1,'PDFCreator']]],
+  ['writeinfo_12',['writeinfo',['../classPDFCreator.html#a0884ad75a103a7374a97f8bb871481a8',1,'PDFCreator::writeInfo()'],['../classPDFCreator.html#aef6357882fa9091c632cf439cc33f035',1,'PDFCreator::writeInfo(const __FlashStringHelper *name, const char *text)']]],
+  ['writeliterals_13',['writeLiterals',['../classPDFRunLengthEncoder.html#a02acd49348d82bf1c269935fa51dac49',1,'PDFRunLengthEncoder']]],
+  ['writepages_14',['writePages',['../classPDFCreator.html#aeeb9e747131f97e11ecff38037419ee4',1,'PDFCreator']]],
+  ['writereferences_15',['writeReferences',['../classPDFCreator.html#a4a4f68062b089a6d11d5bda22a099b40',1,'PDFCreator']]],
+  ['writeresources_16',['writeResources',['../classPDFCreator.html#af6b8536849888bec01374b6e35d823d1',1,'PDFCreator']]],
+  ['writesize_17',['writeSize',['../classPDFCreator.html#abb44e5a1c7f04666aab0b367c5926ebe',1,'PDFCreator']]],
+  ['writetable_18',['writeTable',['../classPDFCreator.html#aed33a1933be26f33cb3714bb68597b6b',1,'PDFCreator']]]
+];

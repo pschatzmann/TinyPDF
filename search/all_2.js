@@ -1,0 +1,25 @@
+var searchData=
+[
+  ['b_0',['b',['../structPDFImagePainter_1_1Sum.html#ab1e42cef1aa2924437021df2b5ca6d78',1,'PDFImagePainter::Sum::b'],['../structPDFMatrix.html#a3c12bc01f2c23a296991706f8ff8edd9',1,'PDFMatrix::b'],['../structPDFColor.html#adf3bb1444af5b302522319bc067c7c5a',1,'PDFColor::b']]],
+  ['base_1',['base',['../classPDFColorSpace.html#a517f7a346506482415451a3a4917a77f',1,'PDFColorSpace']]],
+  ['begin_2',['begin',['../classPDFRasterizer.html#aa10388b320177f05934816b4385cc55f',1,'PDFRasterizer::begin()'],['../classPDFRenderer.html#afc5339ea9ebb3db8f4568da9fc345210',1,'PDFRenderer::begin()'],['../classPDFPath.html#a4089e5c15eb45aa26d1a6663dcfe1818',1,'PDFPath::begin()'],['../classPDFLoggerClass.html#aa80803d3a706dc4e93231b1ec9af4e29',1,'PDFLoggerClass::begin()'],['../classPDFRunLengthEncoder.html#a0d354bf4613042468d22680160b117a1',1,'PDFRunLengthEncoder::begin()'],['../classPDFWriter.html#ace026c1c75871fb4da495245522870b9',1,'PDFWriter::begin()'],['../classPDFCreator.html#ab8b1a57d3619bd92be09ced0cf748898',1,'PDFCreator::begin(PDFPageSize size=PDFPageSize::a4())']]],
+  ['begindrawing_3',['beginDrawing',['../classPDFCreator.html#a2ff24435160a92974137cfef9db1b522',1,'PDFCreator']]],
+  ['beginimage_4',['beginImage',['../classPDFCreator.html#ab048c88a88a01ba8697b861e1c982724',1,'PDFCreator']]],
+  ['beginobject_5',['beginObject',['../classPDFCreator.html#a73ddf0e63318b6c3edeb6df7add9ad6a',1,'PDFCreator']]],
+  ['beginpath_6',['beginPath',['../classPDFCreator.html#ab1502821e723f20d452f1c3bc0205ece',1,'PDFCreator']]],
+  ['begintext_7',['beginText',['../classPDFCreator.html#aec7bd1e96f23836452fb42208c1751eb',1,'PDFCreator']]],
+  ['bgr888_8',['BGR888',['../PDFTypes_8h.html#ac36776073f48f3e7a7c48d8583b705e6a7cec9e9c2dffb6982c75cdbf5f2af9ef',1,'PDFTypes.h']]],
+  ['bigendian_9',['bigEndian',['../classPDFCreator.html#a57addecd64d3cd44a263872fe4f84899',1,'PDFCreator']]],
+  ['bits_10',['bits',['../classPDFInflateDecoder.html#aea5b1b18ff100d631fe5bc88679a3be9',1,'PDFInflateDecoder']]],
+  ['bitsperpixel_11',['bitsPerPixel',['../classPDFCreator.html#ab3ba9b6d91c6793f2b40514ff3a1a4f9',1,'PDFCreator']]],
+  ['block_12',['block',['../classPDFImagePainter.html#a9a11bbf05b86fab752735f9b71759ad3',1,'PDFImagePainter::block()'],['../classPDFRenderer_1_1JpegOutput.html#a0d64ac99472039e2fd669edcd9a82c08',1,'PDFRenderer::JpegOutput::block()'],['../classPDFJpegOutput.html#a29b7cb7e7524af239bcaecbb57315f14',1,'PDFJpegOutput::block()']]],
+  ['bold_13',['bold',['../structPDFCharInfo.html#a60515dcc6afc3379df572847e4efb92c',1,'PDFCharInfo::bold'],['../structPDFTinyFontsRenderer_1_1Entry.html#a172af398abe4556947f28210d0d374dd',1,'PDFTinyFontsRenderer::Entry::bold']]],
+  ['bool_14',['Bool',['../classPDFValue.html#a8e7f07f222a0a1dee7df3e358ba34ffcac26f15e86e3de4c398a8273272aba034',1,'PDFValue']]],
+  ['bottom_15',['bottom',['../structPDFRasterizer_1_1Edge.html#a90e1f6ba5d8f3f034b8fd686169e24b7',1,'PDFRasterizer::Edge']]],
+  ['bottomup_16',['bottomUp',['../structPDFImage.html#a37c1ccba628551fdc847ac0b4a027ce3',1,'PDFImage']]],
+  ['bounds_17',['bounds',['../classPDFPath.html#a1b0d46c6c63c99583a62ce4a4f00f348',1,'PDFPath']]],
+  ['buffers_18',['Buffers',['../md_docs_2create_2memory.html#autotoc_md17',1,'']]],
+  ['build_19',['build',['../classPDFInflateDecoder.html#ae246dc81a9eed8e1add162bccab2e05c',1,'PDFInflateDecoder']]],
+  ['build_20and_20tests_20',['Desktop Build and Tests',['../md_docs_2desktop.html',1,'']]],
+  ['builtin_21',['builtIn',['../classPDFRenderFont.html#ac338c69d567be19c9c4c841b61107dc2',1,'PDFRenderFont']]]
+];

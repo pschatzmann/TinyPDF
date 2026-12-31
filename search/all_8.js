@@ -1,0 +1,21 @@
+var searchData=
+[
+  ['hascolormask_0',['hasColorMask',['../classPDFImageReader.html#ae0ba5c56528eadea26c851e3d06da5ce',1,'PDFImageReader']]],
+  ['hascontrol_1',['hasControl',['../structPDFTrueTypeFont_1_1Contour.html#a79427eb819a01f5be736365115d3ec7d',1,'PDFTrueTypeFont::Contour']]],
+  ['hasfirstcontrol_2',['hasFirstControl',['../structPDFTrueTypeFont_1_1Contour.html#ab60374327a888f35082cb40509a4ac4e',1,'PDFTrueTypeFont::Contour']]],
+  ['haspages_3',['hasPages',['../classPDFObjectReader.html#ab29b042eb3d8bccc7a6cb5c99461da10',1,'PDFObjectReader']]],
+  ['hasroot_4',['hasRoot',['../classPDFObjectReader.html#a243f52c8d0820455260b93ab38f18745',1,'PDFObjectReader']]],
+  ['haswidth_5',['hasWidth',['../structPDFCffFont_1_1Interpreter.html#a572b94c2c77573720a5f985cc157ea82',1,'PDFCffFont::Interpreter']]],
+  ['header_6',['Header',['../classPDFInflateDecoder.html#a602ffb2bcab17302327e65edb03d7c96abf50d5e661106d0abe925af3c2e6f7e7',1,'PDFInflateDecoder']]],
+  ['height_7',['height',['../classPDFRenderTarget.html#a86992212469d492fa11fa223388a900b',1,'PDFRenderTarget::height()'],['../classPDFTinyGPUTarget.html#a640d0353000b8430291ec98f6df37da2',1,'PDFTinyGPUTarget::height()'],['../classPDFTextExtractor.html#af80f781a94629131a06ca7e7de64624c',1,'PDFTextExtractor::height()'],['../classPDFCallbackTarget.html#a27af5a19139b45fe9de8f9c7234b47de',1,'PDFCallbackTarget::height()'],['../classPDFRenderFont.html#a30fa2000df29158b38f101b1225fb618',1,'PDFRenderFont::height'],['../classPDFImageReader.html#ad1a4539f3defacb2ead0115676c6a7b2',1,'PDFImageReader::height'],['../structPDFImage.html#a11d9a3957809c98f652e4a07aff27ed2',1,'PDFImage::height'],['../structPDFPageSize.html#a7d4cf52065ec38f62980eeb969ef19f4',1,'PDFPageSize::height'],['../classPDFJpegParser.html#ac3464f513f3dadcc4a483b26e74840c4',1,'PDFJpegParser::height']]],
+  ['helvetica_8',['Helvetica',['../PDFTypes_8h.html#a3cac1de7fe749477300bddd519faa31ea9b846c60f2b2d24b350f55077e4dd894',1,'PDFTypes.h']]],
+  ['helveticabold_9',['HelveticaBold',['../PDFTypes_8h.html#a3cac1de7fe749477300bddd519faa31eae79ef129c4e4976d7686f44658770509',1,'PDFTypes.h']]],
+  ['helveticaboldoblique_10',['HelveticaBoldOblique',['../PDFTypes_8h.html#a3cac1de7fe749477300bddd519faa31eacceb963436af58f047d7b754a3840c95',1,'PDFTypes.h']]],
+  ['helveticaoblique_11',['HelveticaOblique',['../PDFTypes_8h.html#a3cac1de7fe749477300bddd519faa31ea0e06d7b4c97d36685f662380b83e33b0',1,'PDFTypes.h']]],
+  ['hex_12',['hex',['../classPDFWriter.html#a0185de25b09d78d73b91912a4ace11c3',1,'PDFWriter']]],
+  ['hex16_13',['hex16',['../classPDFCreator.html#a24e09c8819ac839f049fa5b72acf3823',1,'PDFCreator']]],
+  ['hexdigit_14',['hexDigit',['../classPDFWriter.html#ae9ead6bc75233ce154ef41c3bafd2b13',1,'PDFWriter']]],
+  ['hint_15',['hint',['../structPDFCffFont_1_1Interpreter.html#a0c8c4138a132bf08252c85e138468154',1,'PDFCffFont::Interpreter']]],
+  ['hints_16',['hints',['../structPDFCffFont_1_1Interpreter.html#a113b013f1f630dcbbde9c2b80a75f074',1,'PDFCffFont::Interpreter']]],
+  ['huffman_17',['Huffman',['../structPDFInflateDecoder_1_1Huffman.html',1,'PDFInflateDecoder']]]
+];
