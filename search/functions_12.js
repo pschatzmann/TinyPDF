@@ -9,5 +9,6 @@ var searchData=
   ['tonumber_6',['toNumber',['../classPDFRenderFont.html#a74ea1e427e7dda30efb7f80462347e3f',1,'PDFRenderFont']]],
   ['top_7',['top',['../structPDFRasterizer_1_1Edge.html#a3768a03d8eac3704d7f6569feb2fe9c4',1,'PDFRasterizer::Edge']]],
   ['torgb_8',['toRGB',['../classPDFColorSpace.html#ada8ca5b39e2cec50244bb0bf43ba474f',1,'PDFColorSpace']]],
-  ['tounicode_9',['toUnicode',['../classPDFRenderFont.html#a32053f9c23dbd3c135e68db925a9dcdf',1,'PDFRenderFont']]]
+  ['tounicode_9',['toUnicode',['../classPDFRenderFont.html#a32053f9c23dbd3c135e68db925a9dcdf',1,'PDFRenderFont']]],
+  ['truncate_10',['truncate',['../classPDFBuffer.html#a452b78b6a4ad14b66ed29e0b0afef755',1,'PDFBuffer']]]
 ];

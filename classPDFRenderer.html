@@ -240,6 +240,9 @@ Protected Member Functions</h2></td></tr>
 <tr class="memitem:a141d75e2163e0474f9708f5a6be1feb3" id="r_a141d75e2163e0474f9708f5a6be1feb3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPDFRenderer.html#a141d75e2163e0474f9708f5a6be1feb3">inlineImage</a> (<a class="el" href="classPDFLexer.html">PDFLexer</a> &amp;lexer, const <a class="el" href="classPDFValue.html">PDFValue</a> &amp;resources)</td></tr>
 <tr class="memdesc:a141d75e2163e0474f9708f5a6be1feb3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Paints an image which is part of the page content.  <br /></td></tr>
 <tr class="separator:a141d75e2163e0474f9708f5a6be1feb3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a162854918ef36fef076021b32d81191e" id="r_a162854918ef36fef076021b32d81191e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPDFRenderer.html#a162854918ef36fef076021b32d81191e">findInlineEnd</a> (const <a class="el" href="classPDFValue.html">PDFValue</a> &amp;dict, const <a class="el" href="classPDFValue.html">PDFValue</a> &amp;resources, <a class="el" href="classPDFRenderer_1_1InlineSource.html">InlineSource</a> &amp;data)</td></tr>
+<tr class="memdesc:a162854918ef36fef076021b32d81191e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines how to find the end of the image data.  <br /></td></tr>
+<tr class="separator:a162854918ef36fef076021b32d81191e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9fb99290a1a730e20c33e66db20ec4bd" id="r_a9fb99290a1a730e20c33e66db20ec4bd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPDFRenderer.html#a9fb99290a1a730e20c33e66db20ec4bd">paintImage</a> (const <a class="el" href="classPDFValue.html">PDFValue</a> &amp;dict, const <a class="el" href="classPDFValue.html">PDFValue</a> &amp;resources, <a class="el" href="classPDFByteSource.html">PDFByteSource</a> *inlineData=nullptr)</td></tr>
 <tr class="memdesc:a9fb99290a1a730e20c33e66db20ec4bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Paints an image.  <br /></td></tr>
 <tr class="separator:a9fb99290a1a730e20c33e66db20ec4bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -289,6 +292,10 @@ Static Protected Member Functions</h2></td></tr>
 <tr class="memitem:a2f48806fde4be0c554b85b123f6cbfea" id="r_a2f48806fde4be0c554b85b123f6cbfea"><td class="memItemLeft" align="right" valign="top">static uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPDFRenderer.html#a2f48806fde4be0c554b85b123f6cbfea">toAlpha</a> (float v)</td></tr>
 <tr class="memdesc:a2f48806fde4be0c554b85b123f6cbfea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts 0.0 - 1.0 to 0 - 255.  <br /></td></tr>
 <tr class="separator:a2f48806fde4be0c554b85b123f6cbfea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abb97782928c5cf1af8901db31cbc3a3b" id="r_abb97782928c5cf1af8901db31cbc3a3b"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
+<tr class="memitem:abb97782928c5cf1af8901db31cbc3a3b"><td class="memTemplItemLeft" align="right" valign="top">static void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classPDFRenderer.html#abb97782928c5cf1af8901db31cbc3a3b">stretch</a> (std::vector&lt; T &gt; &amp;row, size_t used)</td></tr>
+<tr class="memdesc:abb97782928c5cf1af8901db31cbc3a3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Repeats the first values so that they fill the complete row.  <br /></td></tr>
+<tr class="separator:abb97782928c5cf1af8901db31cbc3a3b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
@@ -361,7 +368,7 @@ Static Protected Attributes</h2></td></tr>
 <div class="line"><a class="code hl_class" href="classPDFRenderer.html">PDFRenderer</a> pdf;</div>
 <div class="line">pdf.<a class="code hl_function" href="classPDFRenderer.html#afc5339ea9ebb3db8f4568da9fc345210">begin</a>(input);</div>
 <div class="line">pdf.<a class="code hl_function" href="classPDFRenderer.html#ae0fc91ed8e4081a0bb1e00386e50a0dd">renderPage</a>(1, target);</div>
-<div class="ttc" id="aclassPDFFileInput_html"><div class="ttname"><a href="classPDFFileInput.html">PDFFileInput</a></div><div class="ttdoc">PDF in an open file: any class with size(), seek(pos) and read(data, len), like the File classes of S...</div><div class="ttdef"><b>Definition</b> PDFInput.h:137</div></div>
+<div class="ttc" id="aclassPDFFileInput_html"><div class="ttname"><a href="classPDFFileInput.html">PDFFileInput</a></div><div class="ttdoc">PDF in an open file: any class with size(), seek(pos) and read(data, len), like the File classes of S...</div><div class="ttdef"><b>Definition</b> PDFInput.h:142</div></div>
 <div class="ttc" id="aclassPDFRenderer_html"><div class="ttname"><a href="classPDFRenderer.html">PDFRenderer</a></div><div class="ttdoc">Reads a PDF document and paints its pages to a PDFRenderTarget.</div><div class="ttdef"><b>Definition</b> PDFRenderer.h:26</div></div>
 <div class="ttc" id="aclassPDFRenderer_html_ae0fc91ed8e4081a0bb1e00386e50a0dd"><div class="ttname"><a href="classPDFRenderer.html#ae0fc91ed8e4081a0bb1e00386e50a0dd">PDFRenderer::renderPage</a></div><div class="ttdeci">bool renderPage(uint32_t page, PDFRenderTarget &amp;target)</div><div class="ttdoc">Paints the page: the first page is 1. Returns false if it does not exist.</div><div class="ttdef"><b>Definition</b> PDFRenderer.h:98</div></div>
 <div class="ttc" id="aclassPDFRenderer_html_afc5339ea9ebb3db8f4568da9fc345210"><div class="ttname"><a href="classPDFRenderer.html#afc5339ea9ebb3db8f4568da9fc345210">PDFRenderer::begin</a></div><div class="ttdeci">bool begin(PDFInput &amp;input)</div><div class="ttdoc">Opens the document: the input must stay valid until end()</div><div class="ttdef"><b>Definition</b> PDFRenderer.h:35</div></div>
@@ -1921,6 +1928,50 @@ Static Protected Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a162854918ef36fef076021b32d81191e" name="a162854918ef36fef076021b32d81191e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a162854918ef36fef076021b32d81191e">&#9670;&#160;</a></span>findInlineEnd()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void PDFRenderer::findInlineEnd </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classPDFValue.html">PDFValue</a> &amp;&#160;</td>
+          <td class="paramname"><em>dict</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classPDFValue.html">PDFValue</a> &amp;&#160;</td>
+          <td class="paramname"><em>resources</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classPDFRenderer_1_1InlineSource.html">InlineSource</a> &amp;&#160;</td>
+          <td class="paramname"><em>data</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Defines how to find the end of the image data. </p>
+
+</div>
+</div>
 <a id="a9fb99290a1a730e20c33e66db20ec4bd" name="a9fb99290a1a730e20c33e66db20ec4bd"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9fb99290a1a730e20c33e66db20ec4bd">&#9670;&#160;</a></span>paintImage()</h2>
 
@@ -1962,6 +2013,46 @@ Static Protected Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Paints an image. </p>
+
+</div>
+</div>
+<a id="abb97782928c5cf1af8901db31cbc3a3b" name="abb97782928c5cf1af8901db31cbc3a3b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb97782928c5cf1af8901db31cbc3a3b">&#9670;&#160;</a></span>stretch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void PDFRenderer::stretch </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; T &gt; &amp;&#160;</td>
+          <td class="paramname"><em>row</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>used</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Repeats the first values so that they fill the complete row. </p>
 
 </div>
 </div>

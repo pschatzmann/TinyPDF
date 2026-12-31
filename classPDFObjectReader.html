@@ -221,12 +221,14 @@ Protected Member Functions</h2></td></tr>
 <tr class="memitem:a8c492d8d0dc3ed44fb99f0c166bbf738" id="r_a8c492d8d0dc3ed44fb99f0c166bbf738"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPDFObjectReader.html#a8c492d8d0dc3ed44fb99f0c166bbf738">setRoot</a> (uint32_t id)</td></tr>
 <tr class="memdesc:a8c492d8d0dc3ed44fb99f0c166bbf738"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines the document if the trailer is missing.  <br /></td></tr>
 <tr class="separator:a8c492d8d0dc3ed44fb99f0c166bbf738"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a88f3885aa5dc80c3fe1d02913350ee0a" id="r_a88f3885aa5dc80c3fe1d02913350ee0a"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPDFObjectReader.html#a88f3885aa5dc80c3fe1d02913350ee0a">countPages</a> (const <a class="el" href="classPDFValue.html">PDFValue</a> &amp;node, uint8_t depth)</td></tr>
-<tr class="memdesc:a88f3885aa5dc80c3fe1d02913350ee0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Counts the pages of a node.  <br /></td></tr>
-<tr class="separator:a88f3885aa5dc80c3fe1d02913350ee0a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4c6686f5354c23a2159ba9ac7ab24663" id="r_a4c6686f5354c23a2159ba9ac7ab24663"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPDFObjectReader.html#a4c6686f5354c23a2159ba9ac7ab24663">findPage</a> (const <a class="el" href="classPDFValue.html">PDFValue</a> &amp;node, uint32_t &amp;index, <a class="el" href="classPDFValue.html">PDFValue</a> inherited, <a class="el" href="classPDFValue.html">PDFValue</a> &amp;page, uint8_t depth)</td></tr>
-<tr class="memdesc:a4c6686f5354c23a2159ba9ac7ab24663"><td class="mdescLeft">&#160;</td><td class="mdescRight">index is reduced by the number of pages which are not used  <br /></td></tr>
-<tr class="separator:a4c6686f5354c23a2159ba9ac7ab24663"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8df5f5357f1693fa97b4e2ae4b98eba3" id="r_a8df5f5357f1693fa97b4e2ae4b98eba3"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPDFObjectReader.html#a8df5f5357f1693fa97b4e2ae4b98eba3">maxNodes</a> () const</td></tr>
+<tr class="separator:a8df5f5357f1693fa97b4e2ae4b98eba3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a324d8212633e3ebb09e883495bc4107f" id="r_a324d8212633e3ebb09e883495bc4107f"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPDFObjectReader.html#a324d8212633e3ebb09e883495bc4107f">countPages</a> (const <a class="el" href="classPDFValue.html">PDFValue</a> &amp;node, uint8_t depth, uint32_t &amp;left)</td></tr>
+<tr class="memdesc:a324d8212633e3ebb09e883495bc4107f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Counts the pages of a node.  <br /></td></tr>
+<tr class="separator:a324d8212633e3ebb09e883495bc4107f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0aaa67a8aca3010826413a6f8257132b" id="r_a0aaa67a8aca3010826413a6f8257132b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPDFObjectReader.html#a0aaa67a8aca3010826413a6f8257132b">findPage</a> (const <a class="el" href="classPDFValue.html">PDFValue</a> &amp;node, uint32_t &amp;index, <a class="el" href="classPDFValue.html">PDFValue</a> inherited, <a class="el" href="classPDFValue.html">PDFValue</a> &amp;page, uint8_t depth, uint32_t &amp;left)</td></tr>
+<tr class="memdesc:a0aaa67a8aca3010826413a6f8257132b"><td class="mdescLeft">&#160;</td><td class="mdescRight">index is reduced by the number of pages which are not used  <br /></td></tr>
+<tr class="separator:a0aaa67a8aca3010826413a6f8257132b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-static-methods" name="pro-static-methods"></a>
 Static Protected Member Functions</h2></td></tr>
@@ -1480,8 +1482,34 @@ Static Protected Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a88f3885aa5dc80c3fe1d02913350ee0a" name="a88f3885aa5dc80c3fe1d02913350ee0a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a88f3885aa5dc80c3fe1d02913350ee0a">&#9670;&#160;</a></span>countPages()</h2>
+<a id="a8df5f5357f1693fa97b4e2ae4b98eba3" name="a8df5f5357f1693fa97b4e2ae4b98eba3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8df5f5357f1693fa97b4e2ae4b98eba3">&#9670;&#160;</a></span>maxNodes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t PDFObjectReader::maxNodes </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Limit for the page tree: it contains each object only once. So we do not search forever if a node contains itself. </p>
+
+</div>
+</div>
+<a id="a324d8212633e3ebb09e883495bc4107f" name="a324d8212633e3ebb09e883495bc4107f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a324d8212633e3ebb09e883495bc4107f">&#9670;&#160;</a></span>countPages()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1499,7 +1527,13 @@ Static Protected Attributes</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">uint8_t&#160;</td>
-          <td class="paramname"><em>depth</em>&#160;</td>
+          <td class="paramname"><em>depth</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>left</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -1518,8 +1552,8 @@ Static Protected Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a4c6686f5354c23a2159ba9ac7ab24663" name="a4c6686f5354c23a2159ba9ac7ab24663"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4c6686f5354c23a2159ba9ac7ab24663">&#9670;&#160;</a></span>findPage()</h2>
+<a id="a0aaa67a8aca3010826413a6f8257132b" name="a0aaa67a8aca3010826413a6f8257132b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0aaa67a8aca3010826413a6f8257132b">&#9670;&#160;</a></span>findPage()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1555,7 +1589,13 @@ Static Protected Attributes</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">uint8_t&#160;</td>
-          <td class="paramname"><em>depth</em>&#160;</td>
+          <td class="paramname"><em>depth</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>left</em>&#160;</td>
         </tr>
         <tr>
           <td></td>

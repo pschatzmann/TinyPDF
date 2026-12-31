@@ -36,5 +36,6 @@ var searchData=
   ['top_33',['top',['../structPDFRasterizer_1_1Edge.html#a3768a03d8eac3704d7f6569feb2fe9c4',1,'PDFRasterizer::Edge']]],
   ['torgb_34',['toRGB',['../classPDFColorSpace.html#ada8ca5b39e2cec50244bb0bf43ba474f',1,'PDFColorSpace']]],
   ['tounicode_35',['toUnicode',['../classPDFRenderFont.html#a32053f9c23dbd3c135e68db925a9dcdf',1,'PDFRenderFont']]],
-  ['type_36',['type',['../structPDFObjectReader_1_1Entry.html#a98b5e5ebd3a5e36460e2c2337fa2d092',1,'PDFObjectReader::Entry::type'],['../classPDFValue.html#a8e7f07f222a0a1dee7df3e358ba34ffc',1,'PDFValue::Type'],['../classPDFValue.html#aadd43a8ea976e7ea001a8c2436eea759',1,'PDFValue::type']]]
+  ['truncate_36',['truncate',['../classPDFBuffer.html#a452b78b6a4ad14b66ed29e0b0afef755',1,'PDFBuffer']]],
+  ['type_37',['type',['../classPDFValue.html#aadd43a8ea976e7ea001a8c2436eea759',1,'PDFValue::type'],['../structPDFObjectReader_1_1Entry.html#a98b5e5ebd3a5e36460e2c2337fa2d092',1,'PDFObjectReader::Entry::type'],['../classPDFValue.html#a8e7f07f222a0a1dee7df3e358ba34ffc',1,'PDFValue::Type']]]
 ];

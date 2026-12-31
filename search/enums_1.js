@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['objecttype_0',['ObjectType',['../classPDFCreator.html#a5b9eca19b98d99eab07b9190f074c3c1',1,'PDFCreator']]],
-  ['op_1',['Op',['../classPDFPath.html#af01eba29a3590e5a4e672a67e6a30265',1,'PDFPath']]]
+  ['mode_0',['Mode',['../classPDFRenderer_1_1InlineSource.html#a191696e414143cd6239fb9f3bd9e680a',1,'PDFRenderer::InlineSource']]]
 ];

@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['objecttype_0',['objecttype',['../classPDFCreator.html#a5b9eca19b98d99eab07b9190f074c3c1',1,'PDFCreator::ObjectType'],['../classPDFCreator.html#ad91dc9ba7cfc50ac4e64a4f772bd4505',1,'PDFCreator::objectType(uint16_t id) const']]],
+  ['objecttype_0',['objecttype',['../classPDFCreator.html#ad91dc9ba7cfc50ac4e64a4f772bd4505',1,'PDFCreator::objectType(uint16_t id) const'],['../classPDFCreator.html#a5b9eca19b98d99eab07b9190f074c3c1',1,'PDFCreator::ObjectType']]],
   ['ofcomponents_1',['ofComponents',['../classPDFColorSpace.html#a7a479bfce71fb99190102742a27b9f86',1,'PDFColorSpace']]],
   ['offset_2',['offset',['../classPDFCffFont.html#a3a5698b852a51ff8a8500508683f957f',1,'PDFCffFont']]],
   ['offsets_3',['offsets',['../structPDFCffFont_1_1Index.html#a4013b1fb66c3b1cf53a2251276fa3e02',1,'PDFCffFont::Index']]],

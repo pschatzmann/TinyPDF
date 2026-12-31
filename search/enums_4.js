@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['type_0',['Type',['../classPDFValue.html#a8e7f07f222a0a1dee7df3e358ba34ffc',1,'PDFValue']]]
+  ['state_0',['state',['../classPDFJpegParser.html#acd428cd00397ec242bd97d9f4f9886d8',1,'PDFJpegParser::State'],['../classPDFInflateDecoder.html#a602ffb2bcab17302327e65edb03d7c96',1,'PDFInflateDecoder::State']]]
 ];
