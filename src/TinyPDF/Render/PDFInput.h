@@ -77,6 +77,11 @@ class PDFBuffer {
     return true;
   }
 
+  /// Reduces the size: the memory is not released
+  void truncate(size_t size) {
+    if (size < _size) _size = size;
+  }
+
   /// Start of the memory
   uint8_t* data() { return _data; }
   /// Start of the memory

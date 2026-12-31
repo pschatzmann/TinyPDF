@@ -108,16 +108,6 @@ class PDFImageReader {
     return true;
   }
 
-  /// Ignores a row: false at the end of the data
-  bool skipRow() {
-    const uint32_t size =
-        (static_cast<uint32_t>(width) * _space->components * _bits + 7) / 8;
-    for (uint32_t j = 0; j < size; ++j) {
-      if (_in->read() < 0) return false;
-    }
-    return true;
-  }
-
  protected:
   /// Reports why the image can not be displayed
   static bool fail(PDFWarningLog& warnings, const __FlashStringHelper* reason) {

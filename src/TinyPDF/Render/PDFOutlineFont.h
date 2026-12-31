@@ -64,16 +64,16 @@ inline uint16_t pdfNameToUnicode(const std::string& fullName) {
   if (name.empty()) return 0;
   int index = pdfFindName(pdfGlyphNames, sizeof(pdfGlyphNames) - 1, name.c_str());
   if (index >= 0) return pdfFlashWord(&pdfGlyphUnicodes[index]);
-  size_t start = 0;
+  std::string digits;
   if (name.compare(0, 3, "uni") == 0 && name.size() >= 7) {
-    start = 3;
+    digits = name.substr(3, 4);  // the first character of a ligature
   } else if (name[0] == 'u' && name.size() >= 5) {
-    start = 1;
+    digits = name.substr(1);
   }
-  if (start == 0) return 0;
+  if (digits.empty()) return 0;
   char* end = nullptr;
-  unsigned long value = strtoul(name.substr(start, 4).c_str(), &end, 16);
-  return *end == 0 ? value : 0;
+  unsigned long value = strtoul(digits.c_str(), &end, 16);
+  return *end == 0 && value <= 0xFFFF ? value : 0;
 }
 
 /// Glyph name of a unicode value
@@ -303,6 +303,7 @@ class PDFTrueTypeFont : public PDFOutlineFont {
   /// Adds the glyph to the path
   bool outline(uint16_t glyph, const PDFMatrix& matrix, PDFPath& path) override {
     float s = 1.0f / _units;
+    _partCount = 0;
     return addGlyph(glyph, PDFMatrix(s, 0, 0, s, 0, 0).then(matrix), path, 0);
   }
 
@@ -311,6 +312,8 @@ class PDFTrueTypeFont : public PDFOutlineFont {
   PDFCharacterMap _map;
   uint16_t _units = 0, _widths = 0, _glyphs = 0;
   bool _isLong = false;
+  static constexpr uint16_t kMaxParts = 256;
+  uint16_t _partCount = 0;  // parts of the current glyph on all levels
 
   /// Replaces glyphs which do not exist by 0
   uint16_t check(uint16_t glyph) const { return glyph < _glyphs ? glyph : 0; }
@@ -322,7 +325,9 @@ class PDFTrueTypeFont : public PDFOutlineFont {
     uint32_t end = _isLong ? _loca.u32(4 * glyph + 4) : 2UL * _loca.u16(2 * glyph + 2);
     if (end <= start || start + 10 > _glyf.size()) return true;  // empty: space
     int16_t contours = _glyf.s16(start);
-    if (contours < 0) return addParts(start + 10, m, path, depth);
+    if (contours < 0) {
+      return addParts(start + 10, m, path, depth) && _partCount <= kMaxParts;
+    }
     if (contours == 0) return true;
 
     uint32_t ends = start + 10;
@@ -475,6 +480,7 @@ class PDFTrueTypeFont : public PDFOutlineFont {
         part.d = _glyf.s16(pos + 6) * unit;
         pos += 8;
       }
+      if (++_partCount > kMaxParts) return false;  // e.g. contains itself
       addGlyph(glyph, part.then(m), path, depth + 1);
     } while ((flags & 0x20) && pos < _glyf.size() && ++count < 64);
     return true;

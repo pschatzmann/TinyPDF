@@ -258,6 +258,48 @@ static void testTooLarge() {
   PDFReader reader(out.text);
 }
 
+/// Horizontal positions of the texts
+static std::vector<float> textPositions(const std::string& pdf) {
+  std::vector<float> result;
+  for (size_t pos = 0; (pos = pdf.find(" Td", pos)) != std::string::npos; ++pos) {
+    const size_t line = pdf.rfind('\n', pos) + 1;
+    float x = -1, y;
+    const std::string text = pdf.substr(line, pos - line);
+    const size_t start = text.find_last_not_of("-.0123456789 ");
+    sscanf(text.c_str() + (start == std::string::npos ? 0 : start + 1), "%f %f", &x, &y);
+    result.push_back(x);
+  }
+  return result;
+}
+
+static void testMargins() {
+  StringPrint out;
+  PDFCreator pdf(out);
+  CHECK(pdf.begin());
+  pdf.println("a");
+  pdf.setMargins(100, 36, 36, 36);  // used by the next line
+  pdf.println("b");
+  pdf.println("c");
+  pdf.setMargins(50, 36, 36, 36);
+  pdf.println("d");
+  pdf.print("e");
+  const float x = pdf.cursorX();
+  pdf.setMargins(70, 36, 36, 36);  // not at the start of a line
+  CHECK(pdf.cursorX() == x);
+  pdf.println("f");
+  pdf.println("g");
+  pdf.setCursor(70, 300);  // the defined position is not changed
+  pdf.setMargins(90, 36, 36, 36);
+  pdf.println("h");
+  CHECK(pdf.end());
+  const std::vector<float> expected = {36, 100, 100, 50, 50, x, 70, 70};
+  const std::vector<float> positions = textPositions(out.text);
+  CHECK(positions.size() == expected.size());
+  for (size_t j = 0; j < positions.size() && j < expected.size(); ++j) {
+    CHECK(fabsf(positions[j] - expected[j]) < 0.01f);
+  }
+}
+
 int main() {
   testEmpty();
   testPages();
@@ -266,6 +308,7 @@ int main() {
   testPrint();
   testPrintStream();
   testWrapping();
+  testMargins();
   testGraphics();
   testOutput();
   testTooLarge();

@@ -51,12 +51,16 @@
 #define TINYPDF_TABLE_INCREMENT 16
 #endif
 
-static_assert(TINYPDF_OUTPUT_BUFFER >= 1, "TINYPDF_OUTPUT_BUFFER is too small");
+static_assert(TINYPDF_OUTPUT_BUFFER >= 1 && TINYPDF_OUTPUT_BUFFER <= 65535,
+              "TINYPDF_OUTPUT_BUFFER must be 1 to 65535");
 static_assert(TINYPDF_LINE_BUFFER >= 2 && TINYPDF_LINE_BUFFER <= 1024,
               "TINYPDF_LINE_BUFFER must be 2 to 1024");
 static_assert(TINYPDF_RLE_BUFFER >= 2 && TINYPDF_RLE_BUFFER <= 128,
               "TINYPDF_RLE_BUFFER must be 2 to 128");
-static_assert(TINYPDF_READ_BUFFER >= 16, "TINYPDF_READ_BUFFER is too small");
+static_assert(TINYPDF_READ_BUFFER >= 16 && TINYPDF_READ_BUFFER <= 65535,
+              "TINYPDF_READ_BUFFER must be 16 to 65535");
+static_assert(TINYPDF_TABLE_INCREMENT >= 1 && TINYPDF_TABLE_INCREMENT <= 65000,
+              "TINYPDF_TABLE_INCREMENT must be 1 to 65000");
 
 /// Copies data from the flash memory (PROGMEM)
 inline void pdfReadFlash(void* to, const void* from, size_t len) {

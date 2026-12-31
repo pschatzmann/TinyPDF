@@ -48,6 +48,13 @@ class PDFGradient {
       function->evaluate(&t, values);
       result->_colors.push_back(space->toRGB(values));
     }
+    PDFValue box = objects.get(shading, "BBox");
+    if (box.size() >= 4) {
+      result->_hasBox = true;
+      for (size_t j = 0; j < 4; ++j) result->_box[j] = objects.at(box, j).number();
+      if (result->_box[0] > result->_box[2]) std::swap(result->_box[0], result->_box[2]);
+      if (result->_box[1] > result->_box[3]) std::swap(result->_box[1], result->_box[3]);
+    }
     result->_inverse = matrix.inverse();
     return result;
   }
@@ -55,6 +62,9 @@ class PDFGradient {
   /// Color of the pixel: returns false if it is not painted
   bool color(int x, int y, PDFColor& result) const {
     PDFPoint p = _inverse.apply(x + 0.5f, y + 0.5f);
+    if (_hasBox && (p.x < _box[0] || p.y < _box[1] || p.x >= _box[2] || p.y >= _box[3])) {
+      return false;
+    }
     float t = 0;
     if (!(_isRadial ? radial(p, t) : axial(p, t))) return false;
     if (t < 0) {
@@ -73,6 +83,8 @@ class PDFGradient {
   static constexpr int kColors = 128;
   bool _isRadial = false, _extendStart = false, _extendEnd = false;
   float _c[6] = {};
+  bool _hasBox = false;
+  float _box[4] = {};  // visible area
   PDFMatrix _inverse;
   std::vector<PDFColor> _colors;
 

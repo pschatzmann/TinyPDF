@@ -144,11 +144,13 @@ class PDFCreator : public Print {
   /// Margins for print(). The default is 36 (= half an inch)
   void setMargins(float left, float top, float right, float bottom) {
     flushLine();
+    // after println() the cursor is at the old margin
+    const bool isLineStart = !_pageOpen || !_cursorSet || (_breakAllowed && _x == _left);
     _left = left;
     _top = top;
     _right = right;
     _bottom = bottom;
-    if (!_pageOpen || !_cursorSet) _x = _left;
+    if (isLineStart) _x = _left;
   }
 
   // ---- text
@@ -542,8 +544,11 @@ class PDFCreator : public Print {
       return 0;
     }
     if (_objects == _capacity) {
-      uint16_t capacity = _capacity + TINYPDF_TABLE_INCREMENT;
-      void* table = realloc(_table, capacity * sizeof(uint32_t));
+      uint32_t capacity = static_cast<uint32_t>(_capacity) + TINYPDF_TABLE_INCREMENT;
+      if (capacity > kMaxObjects) capacity = kMaxObjects;
+      const size_t size = capacity * sizeof(uint32_t);
+      // size_t has only 16 bits on AVR
+      void* table = size / sizeof(uint32_t) == capacity ? realloc(_table, size) : nullptr;
       if (table == nullptr) {
         _out.setError(PDFError::OutOfMemory);
         return 0;

@@ -168,7 +168,12 @@ class PDFObjectReader {
       if (capacity > maxSize) capacity = maxSize;
       if (!data.resize(capacity)) return outOfMemory();
     }
-    return used + 256 > capacity || data.resize(used);
+    // a small rest is not worth to be copied
+    if (used + 256 > capacity) {
+      data.truncate(used);
+      return true;
+    }
+    return data.resize(used);
   }
 
   // ---- pages
@@ -178,7 +183,8 @@ class PDFObjectReader {
     PDFValue pages = get(get(_trailer, "Root"), "Pages");
     int32_t count = get(pages, "Count").asInt(-1);
     if (count >= 0) return count;
-    return pages.get("Kids").isNull() ? 1 : countPages(pages, 0);
+    uint32_t left = maxNodes();
+    return pages.get("Kids").isNull() ? 1 : countPages(pages, 0, left);
   }
 
   /// Page with the inherited attributes: index starts with 0
@@ -186,7 +192,8 @@ class PDFObjectReader {
     page = PDFValue();
     PDFValue pages = get(get(_trailer, "Root"), "Pages");
     PDFValue inherited(PDFValue::Type::Dict);
-    if (!findPage(pages, index, inherited, page, 0)) {
+    uint32_t left = maxNodes();
+    if (!findPage(pages, index, inherited, page, 0, left)) {
       _error = PDFReadError::NoPage;
       PDFLogger.error(F("page does not exist"));
       return false;
@@ -693,22 +700,35 @@ class PDFObjectReader {
 
   // ---- pages
 
+  /// Limit for the page tree: it contains each object only once. So we do not search
+  /// forever if a node contains itself.
+  uint32_t maxNodes() const {
+    uint32_t result = 0;
+    for (const Section& section : _sections) {
+      if (section.count >= _size - result) return _size;  // damaged table
+      result += section.count;
+    }
+    return result + 100;
+  }
+
   /// Counts the pages of a node
-  uint32_t countPages(const PDFValue& node, uint8_t depth) {
-    if (depth > 30) return 0;
+  uint32_t countPages(const PDFValue& node, uint8_t depth, uint32_t& left) {
+    if (depth > 30 || left == 0) return 0;
+    --left;
     PDFValue kids = get(node, "Kids");
     if (!kids.isArray()) return 1;
     uint32_t result = 0;
-    for (size_t j = 0; j < kids.size(); ++j) {
-      result += countPages(at(kids, j), depth + 1);
+    for (size_t j = 0; j < kids.size() && left > 0; ++j) {
+      result += countPages(at(kids, j), depth + 1, left);
     }
     return result;
   }
 
   /// index is reduced by the number of pages which are not used
   bool findPage(const PDFValue& node, uint32_t& index, PDFValue inherited,
-                PDFValue& page, uint8_t depth) {
-    if (!node.isDict() || depth > 30) return false;
+                PDFValue& page, uint8_t depth, uint32_t& left) {
+    if (!node.isDict() || depth > 30 || left == 0) return false;
+    --left;
     for (const char* name : {"Resources", "MediaBox", "CropBox", "Rotate"}) {
       const PDFValue& value = node.get(name);
       if (!value.isNull()) set(inherited, name, value);
@@ -725,7 +745,7 @@ class PDFObjectReader {
       }
       return true;
     }
-    for (size_t j = 0; j < kids.size(); ++j) {
+    for (size_t j = 0; j < kids.size() && left > 0; ++j) {
       PDFValue kid = at(kids, j);
       int32_t count = get(kid, "Count").asInt(-1);
       if (count >= 0 && !kid.get("Kids").isNull() &&
@@ -733,7 +753,7 @@ class PDFObjectReader {
         index -= count;
         continue;
       }
-      if (findPage(kid, index, inherited, page, depth + 1)) return true;
+      if (findPage(kid, index, inherited, page, depth + 1, left)) return true;
     }
     return false;
   }

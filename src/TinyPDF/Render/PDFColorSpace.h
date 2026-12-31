@@ -17,11 +17,9 @@ class PDFFunction {
   static constexpr uint8_t kMaxOutputs = 8;
 
   /// Returns nullptr if the function is not supported
-  static std::shared_ptr<PDFFunction> load(PDFObjectReader& objects, const PDFValue& value,
-                                           uint8_t depth = 0) {
-    std::shared_ptr<PDFFunction> result = std::make_shared<PDFFunction>();
-    if (depth > 4 || !result->read(objects, value, depth)) result.reset();
-    return result;
+  static std::shared_ptr<PDFFunction> load(PDFObjectReader& objects, const PDFValue& value) {
+    uint16_t count = 0;
+    return load(objects, value, 0, count);
   }
 
   /// Number of results
@@ -60,6 +58,8 @@ class PDFFunction {
 
  protected:
   static constexpr uint8_t kArray = 100;
+  static constexpr uint16_t kMaxFunctions = 300;  // including all parts
+  static constexpr size_t kMaxSamples = 70000;
   uint8_t _type = 0;
   uint8_t _outputs = 1;
   uint8_t _inputs = 1;
@@ -72,6 +72,15 @@ class PDFFunction {
   std::vector<uint16_t> _size;
   std::vector<float> _encode;
   std::vector<uint8_t> _samples;  // reduced to 8 bits
+
+  /// Loads a function or a part of it: count is the number of functions so far
+  static std::shared_ptr<PDFFunction> load(PDFObjectReader& objects, const PDFValue& value,
+                                           uint8_t depth, uint16_t& count) {
+    if (depth > 4 || ++count > kMaxFunctions) return nullptr;
+    std::shared_ptr<PDFFunction> result = std::make_shared<PDFFunction>();
+    if (!result->read(objects, value, depth, count)) result.reset();
+    return result;
+  }
 
   /// Limits the value to the range: also if it is not a number
   static float clamp(float v, float low, float high) {
@@ -88,13 +97,14 @@ class PDFFunction {
   }
 
   /// Reads the definition of the function
-  bool read(PDFObjectReader& objects, const PDFValue& value, uint8_t depth) {
+  bool read(PDFObjectReader& objects, const PDFValue& value, uint8_t depth,
+            uint16_t& count) {
     if (value.isArray()) {
       // one function for each output
       _type = kArray;
       if (value.size() == 0 || value.size() > kMaxOutputs) return false;
       for (size_t j = 0; j < value.size(); ++j) {
-        _parts.push_back(load(objects, objects.at(value, j), depth + 1));
+        _parts.push_back(load(objects, objects.at(value, j), depth + 1, count));
         if (!_parts.back() || _parts.back()->inputs() != _parts[0]->inputs()) return false;
       }
       _inputs = _parts[0]->inputs();
@@ -126,7 +136,7 @@ class PDFFunction {
         return false;
       }
       for (size_t j = 0; j < parts.size(); ++j) {
-        _parts.push_back(load(objects, objects.at(parts, j), depth + 1));
+        _parts.push_back(load(objects, objects.at(parts, j), depth + 1, count));
         if (!_parts.back() || _parts.back()->inputs() != 1) return false;
       }
       _outputs = _parts[0]->outputs();
@@ -157,8 +167,8 @@ class PDFFunction {
     for (size_t j = 0; j < inputs; ++j) {
       if (size[j] < 1 || size[j] > 65535) return false;
       _size.push_back(static_cast<uint16_t>(size[j]));
+      if (_size[j] > kMaxSamples / count) return false;  // count could overflow
       count *= _size[j];
-      if (count > 70000) return false;
       if (_encode.size() < 2 * (j + 1)) {
         _encode.resize(2 * j);
         _encode.push_back(0);

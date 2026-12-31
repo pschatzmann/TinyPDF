@@ -243,12 +243,82 @@ class PDFRenderer : protected PDFGlyphOutput {
   class InlineSource : public PDFByteSource {
    public:
     /// Reads the image data from the page content
-    explicit InlineSource(PDFLexer& lexer) : _lexer(lexer) {
-      for (int& c : _next) c = _lexer.get();
+    explicit InlineSource(PDFLexer& lexer) : _lexer(lexer) {}
+    /// The size of the data is known
+    void setLength(uint32_t length) {
+      _mode = Mode::Length;
+      _left = length;
+    }
+    /// The data ends with this character
+    void setMarker(char marker) {
+      _mode = Mode::Marker;
+      _marker = marker;
     }
     /// Provides the next byte: -1 at the end of the image
     int read() override {
-      if (_isEnd) return -1;
+      if (_isEnd || _isComplete) return -1;
+      if (_mode == Mode::Search) return search();
+      if (_mode == Mode::Length && _left == 0) return complete();
+      const int c = _lexer.get();
+      if (c < 0) {
+        _isEnd = true;
+        return -1;
+      }
+      if (_mode == Mode::Length) {
+        --_left;
+        return c;
+      }
+      if (c == _marker) return complete();
+      if (c == 'I' && _last[1] == 'E' && PDFLexer::isSpace(_last[0]) &&
+          (_lexer.peek() < 0 || PDFLexer::isSpace(_lexer.peek()))) {
+        _isEnd = true;  // the marker is missing
+        return -1;
+      }
+      _last[0] = _last[1];
+      _last[1] = c;
+      return c;
+    }
+    /// Continues after EI
+    void skip() {
+      while (!_isEnd && !_isComplete) read();
+      while (!_isEnd) search();
+    }
+
+   protected:
+    enum class Mode : uint8_t { Search, Length, Marker };
+
+    PDFLexer& _lexer;
+    Mode _mode = Mode::Search;
+    uint32_t _left = 0;
+    char _marker = 0;
+    int _last[2] = {0, 0};
+    int _next[4];
+    bool _hasNext = false;
+    bool _isComplete = false;  // all data has been provided
+    bool _isEnd = false;       // EI has been found
+
+    /// End of the data: usually followed by EI
+    int complete() {
+      _isComplete = true;
+      while (PDFLexer::isSpace(_lexer.peek()) || (_marker == '~' && _lexer.peek() == '>')) {
+        _lexer.get();
+      }
+      if (_lexer.peek() == 'E') {
+        _lexer.get();
+        if (_lexer.peek() == 'I') {
+          _lexer.get();
+          _isEnd = true;
+        }
+      }
+      return -1;
+    }
+
+    /// Reads up to a separate EI
+    int search() {
+      if (!_hasNext) {
+        for (int& c : _next) c = _lexer.get();
+        _hasNext = true;
+      }
       if (_next[0] < 0 ||
           (PDFLexer::isSpace(_next[0]) && _next[1] == 'E' && _next[2] == 'I' &&
            (_next[3] < 0 || PDFLexer::isSpace(_next[3])))) {
@@ -260,11 +330,6 @@ class PDFRenderer : protected PDFGlyphOutput {
       _next[3] = _lexer.get();
       return result;
     }
-
-   protected:
-    PDFLexer& _lexer;
-    int _next[4];
-    bool _isEnd = false;
   };
 
   /**
@@ -1004,11 +1069,40 @@ class PDFRenderer : protected PDFGlyphOutput {
       if (dict.items.size() < 60) dict.items.push_back(std::move(value));
     }
     if (dict.items.size() % 2 != 0) dict.items.pop_back();
-    lexer.get();  // a single space
+    // a single space or line end
+    if (lexer.get() == '\r' && lexer.peek() == '\n') lexer.get();
     InlineSource data(lexer);
+    findInlineEnd(dict, resources, data);
     paintImage(dict, resources, &data);
-    while (data.read() >= 0) {
+    data.skip();
+  }
+
+  /// Defines how to find the end of the image data
+  void findInlineEnd(const PDFValue& dict, const PDFValue& resources, InlineSource& data) {
+    constexpr uint32_t kMaxLength = 1000000;  // a bigger size is probably wrong
+    const int32_t length = _objects.get(dict, "Length", "L").asInt();
+    if (length > 0 && static_cast<uint32_t>(length) <= kMaxLength) {
+      return data.setLength(length);
     }
+    PDFValue filter = _objects.get(dict, "Filter", "F");
+    if (filter.isArray() && filter.size() > 0) filter = _objects.at(filter, 0);
+    if (filter.isName("ASCIIHexDecode") || filter.isName("AHx")) return data.setMarker('>');
+    if (filter.isName("ASCII85Decode") || filter.isName("A85")) return data.setMarker('~');
+    if (!filter.isNull() && !filter.isArray()) return;
+    // not compressed: the size of the image defines the length
+    const int32_t width = _objects.get(dict, "Width", "W").asInt();
+    const int32_t height = _objects.get(dict, "Height", "H").asInt();
+    if (width <= 0 || height <= 0 || width > 65535 || height > 65535) return;
+    uint32_t bits = 1;
+    if (!_objects.get(dict, "ImageMask", "IM").asBool()) {
+      const int32_t depth = _objects.get(dict, "BitsPerComponent", "BPC").asInt(8);
+      if (depth < 1 || depth > 16) return;
+      bits = depth * PDFColorSpace::load(_objects, _objects.get(dict, "ColorSpace", "CS"),
+                                         resources, _objects.warnings)
+                         ->components;
+    }
+    const uint64_t size = static_cast<uint64_t>((width * bits + 7) / 8) * height;
+    if (size <= kMaxLength) data.setLength(size);
   }
 
   /// Paints an image
@@ -1025,8 +1119,21 @@ class PDFRenderer : protected PDFGlyphOutput {
     const uint8_t alpha = toAlpha(_state.fillAlpha);
     if (!reader.format.empty()) return paintJpeg(reader, dict, alpha);
 
-    PDFImagePainter painter(*_target, _state.clip, _state.ctm, reader.width,
-                            reader.height, alpha);
+    // transparency
+    PDFImageReader mask;
+    bool hasMask = false;
+    PDFValue maskDict = _objects.get(dict, "SMask");
+    if (!maskDict.isStream()) maskDict = _objects.get(dict, "Mask");
+    if (maskDict.isStream() && !reader.isMask) {
+      hasMask = mask.open(_objects, maskDict, resources, _objects.warnings) &&
+                mask.format.empty() && mask.space().components == 1;
+      if (!hasMask) warn(PDFWarningTransparency, F("image mask not supported"));
+    }
+
+    // the mask can have a different size: we use the bigger one
+    const int width = hasMask ? std::max(reader.width, mask.width) : reader.width;
+    const int height = hasMask ? std::max(reader.height, mask.height) : reader.height;
+    PDFImagePainter painter(*_target, _state.clip, _state.ctm, width, height, alpha);
     if (!painter.isVisible()) return;
     if (reader.isMask) {
       if (_state.fillGradient) {
@@ -1035,49 +1142,32 @@ class PDFRenderer : protected PDFGlyphOutput {
       painter.setMaskColor(_state.fill);
     }
 
-    // transparency
-    PDFImageReader mask;
-    PDFValue maskDict = _objects.get(dict, "SMask");
-    if (!maskDict.isStream()) maskDict = _objects.get(dict, "Mask");
-    bool hasMask = false;
-    if (maskDict.isStream()) {
-      hasMask = mask.open(_objects, maskDict, resources, _objects.warnings) &&
-                mask.format.empty() && mask.space().components == 1;
-      if (!hasMask) warn(PDFWarningTransparency, F("image mask not supported"));
-    }
-
-    std::vector<PDFColor> colors;
-    if (!reader.isMask) colors.resize(reader.width, PDFColor(0));
-    std::vector<uint8_t> alphas, maskRow;
-    std::vector<PDFColor> maskColors;
+    std::vector<PDFColor> colors, maskColors;
+    if (!reader.isMask) colors.resize(width, PDFColor(0));
+    std::vector<uint8_t> alphas;
     const bool hasAlpha = hasMask || reader.isMask || reader.hasColorMask();
-    if (hasAlpha) alphas.resize(reader.width);
-    if (hasMask) {
-      maskRow.resize(mask.width);
-      if (!mask.isMask) maskColors.resize(mask.width, PDFColor(0));
-    }
-    int maskIndex = -1;
-    for (int y = 0; y < reader.height; ++y) {
-      if (!reader.readRow(colors.empty() ? nullptr : colors.data(),
-                          hasAlpha ? alphas.data() : nullptr)) {
-        warn(PDFWarningContent, F("image data is not complete"));
-        break;
-      }
-      if (hasMask) {
-        // the mask can have a different size
-        const int wanted = static_cast<int64_t>(y) * mask.height / reader.height;
-        while (maskIndex < wanted) {
-          ++maskIndex;
-          if (maskIndex < wanted) {
-            mask.skipRow();
-          } else if (mask.readRow(maskColors.empty() ? nullptr : maskColors.data(),
-                                  maskRow.data()) &&
-                     !mask.isMask) {
-            for (int x = 0; x < mask.width; ++x) maskRow[x] = maskColors[x].r;
-          }
+    if (hasAlpha) alphas.resize(width);
+    if (hasMask && !mask.isMask) maskColors.resize(mask.width, PDFColor(0));
+    int imageRow = -1, maskRow = -1;
+    for (int y = 0; y < height; ++y) {
+      // the rows are repeated if the other image is bigger
+      const int nextImageRow = static_cast<int64_t>(y) * reader.height / height;
+      if (nextImageRow != imageRow) {
+        imageRow = nextImageRow;
+        if (!reader.readRow(colors.empty() ? nullptr : colors.data(),
+                            hasAlpha && !hasMask ? alphas.data() : nullptr)) {
+          warn(PDFWarningContent, F("image data is not complete"));
+          break;
         }
-        for (int x = 0; x < reader.width; ++x) {
-          alphas[x] = maskRow[static_cast<int64_t>(x) * mask.width / reader.width];
+        stretch(colors, reader.width);
+      }
+      const int nextMaskRow = hasMask ? static_cast<int64_t>(y) * mask.height / height : -1;
+      if (nextMaskRow != maskRow) {
+        maskRow = nextMaskRow;
+        if (mask.readRow(maskColors.empty() ? nullptr : maskColors.data(),
+                         mask.isMask ? alphas.data() : nullptr)) {
+          for (size_t x = 0; x < maskColors.size(); ++x) alphas[x] = maskColors[x].r;
+          stretch(alphas, mask.width);
         }
       }
       if (!painter.row(y, colors.empty() ? nullptr : colors.data(),
@@ -1087,6 +1177,15 @@ class PDFRenderer : protected PDFGlyphOutput {
       if (y % 16 == 0) yield();
     }
     painter.finish();
+  }
+
+  /// Repeats the first values so that they fill the complete row
+  template <typename T>
+  static void stretch(std::vector<T>& row, size_t used) {
+    const size_t size = row.size();
+    if (used >= size) return;
+    // from the end: so we do not overwrite the values which are still needed
+    for (size_t x = size; x-- > 0;) row[x] = row[static_cast<uint64_t>(x) * used / size];
   }
 
   /// Paints an image with the JPEG decoder
