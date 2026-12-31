@@ -1,0 +1,33 @@
+# Doxygen configuration: call "doxygen" in this directory and open docs/html/index.html
+# Only the settings which are different from the defaults are listed.
+
+PROJECT_NAME           = "TinyPDF"
+PROJECT_NUMBER         = 0.1.0
+PROJECT_BRIEF          = "Create and render PDF documents on microcontrollers"
+OUTPUT_DIRECTORY       = docs
+
+# Input
+INPUT                  = README.md docs src
+RECURSIVE              = YES
+FILE_PATTERNS          = *.h *.md
+EXCLUDE                = docs/html src/TinyPDF/Fonts
+USE_MDFILE_AS_MAINPAGE = README.md
+
+# Content
+EXTRACT_ALL            = YES
+EXTRACT_STATIC         = YES
+BUILTIN_STL_SUPPORT    = YES
+STRIP_FROM_INC_PATH    = src
+SORT_MEMBER_DOCS       = NO
+WARN_IF_UNDOCUMENTED   = NO
+
+# Preprocessor
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = YES
+PREDEFINED             = ESP32 PROGMEM=
+
+# Output
+QUIET                  = YES
+GENERATE_LATEX         = NO
+GENERATE_TREEVIEW      = NO
+HAVE_DOT               = NO
